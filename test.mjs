@@ -48,7 +48,7 @@ try {
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:43893/')
   await page.waitForTimeout(900)
-  await page.screenshot({ path: '../../work/check.png' })
+  await page.screenshot({ path: tmp + '/check.png' })
   console.log(await page.locator('body').innerText())
   assert.equal(await page.locator('article').count(), 5)
   const click = (a) =>
@@ -100,7 +100,7 @@ try {
     let dl = await file
     const path = await dl.path()
     console.log(k, fs.statSync(path).size)
-    if (k === 'PNG') fs.copyFileSync(path, '../../work/test.png')
+    if (k === 'PNG') fs.copyFileSync(path, tmp + '/test.png')
     if (k === 'HTML') {
       fs.copyFileSync(path, tmp + '/test.html')
       let copy = await browser.newPage()
@@ -152,7 +152,7 @@ try {
   await page.waitForSelector('article.note .body strong')
   await page.setViewportSize({ width: 1120, height: 720 })
   await page.waitForTimeout(500)
-  await page.screenshot({ path: '../../work/light.png' })
+  await page.screenshot({ path: tmp + '/light.png' })
   await click('mode:source')
   await page.fill('textarea', 'Changed text')
   await page.waitForTimeout(600)

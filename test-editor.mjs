@@ -75,7 +75,7 @@ try {
   await type('height*sin(x)')
   assert.equal(await text(), 'height*sin(x)')
   await p.fill('[aria-label="height value"]', '50')
-  await p.screenshot({ path: '../../work/draft50.png' })
+  await p.screenshot({ path: tmp + '/draft50.png' })
   const box = await p.locator('.expression math-field').boundingBox()
   await p.mouse.move(box.x + box.width - 8, box.y + box.height / 2)
   await p.mouse.down()
@@ -113,7 +113,7 @@ try {
   await p.reload()
   await wait()
   await open()
-  await p.screenshot({ path: '../../work/editor50.png' })
+  await p.screenshot({ path: tmp + '/editor50.png' })
   assert.equal(+(await p.inputValue('[aria-label="height value"]')), 75.25)
   await p.fill('[aria-label="height value"]', '9')
   await p.click('dialog .actions [data-act=close]')
@@ -173,7 +173,7 @@ try {
   assert.deepEqual(errors, [])
   console.log('PASS')
 } finally {
-  await p?.screenshot({ path: '../../work/end-editor.png' })
+  await p?.screenshot({ path: tmp + '/end-editor.png' })
   await browser?.close()
   server.kill()
 }

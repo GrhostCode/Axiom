@@ -84,7 +84,7 @@ try {
   }
   await wait()
 
-  await p.screenshot({ path: '../../work/routing.png' })
+  await p.screenshot({ path: dir + '/routing.png' })
   const clear = async () =>
     assert.ok(
       await p.locator('.hit').evaluate((path) => {
@@ -125,13 +125,13 @@ try {
     sc = '.surface canvas'
   let pos = await center(fc)
   await p.mouse.click(...pos, { button: 'right' })
-  await p.screenshot({ path: '../../work/menu3.png' })
+  await p.screenshot({ path: dir + '/menu3.png' })
   assert.equal(await p.locator('dialog:modal').count(), 0)
   await p.click('#connectionMenu [data-act=edit]')
   await p.click('#toggleSource')
   await p.fill('dialog textarea', 'y = 2')
   await wait()
-  await p.screenshot({ path: '../../work/editor3.png' })
+  await p.screenshot({ path: dir + '/editor3.png' })
   assert.equal(await p.locator('dialog:modal').count(), 0)
   await p.click('button[type=submit]')
   await wait()
@@ -226,7 +226,7 @@ try {
   assert.deepEqual(errors, [])
   console.log('PASS')
 } finally {
-  await p?.screenshot({ path: '../../work/lastplot.png' })
+  await p?.screenshot({ path: dir + '/lastplot.png' })
   await browser?.close()
   server.kill()
 }

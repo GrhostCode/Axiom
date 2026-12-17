@@ -195,7 +195,7 @@ try {
   await wait()
   assert.equal(saved().nodes[2].motion, 'pendulum')
   assert.equal(await p.innerText('.ruler span:last-child'), '50')
-  await p.screenshot({ path: '../../work/signals.png' })
+  await p.screenshot({ path: tmp + '/signals.png' })
   await p.fill('[data-operand=rate]', '0')
   await wait()
   const still = await p.innerText('.oscillator .signalValue')
@@ -275,7 +275,7 @@ try {
   assert.deepEqual(errors, [])
   console.log('Signals PASS')
 } finally {
-  await p?.screenshot({ path: '../../work/end-signals.png' })
+  await p?.screenshot({ path: tmp + '/end-signals.png' })
   await browser?.close()
   server.kill()
 }

@@ -110,7 +110,7 @@ try {
   assert.match(await p.innerText('.condition .signalValue'), /Then/)
   await p.keyboard.press('ArrowLeft')
   assert.match(await p.innerText('.condition .signalValue'), /Else/)
-  await p.screenshot({ path: '../../work/builder.png' })
+  await p.screenshot({ path: tmp + '/builder.png' })
   await p
     .locator('.condition [data-edge="4"][data-end="1"]')
     .click({ button: 'right' })
@@ -133,7 +133,7 @@ try {
       p.locator('.function [data-slot=' + k + ']'),
     )
   await wait()
-  await p.screenshot({ path: '../../work/built.png' })
+  await p.screenshot({ path: tmp + '/built.png' })
   const check = () => {
     const board = saved()
     const r = compile(board).get(board.nodes[1].id)
@@ -203,7 +203,7 @@ try {
   assert.deepEqual(errors, [])
   console.log('Blocks PASS')
 } finally {
-  await p?.screenshot({ path: '../../work/endblocks.png' })
+  await p?.screenshot({ path: tmp + '/endblocks.png' })
   await browser?.close()
   server.kill()
 }
