@@ -40,4 +40,4 @@ jobs:
         run: su tester -c 'npm ci && npm run build && desktop/bin/build'
 
       - name: Test
-        run: su tester -c 'LANG=en_US.UTF-8 dbus-run-session -- desktop/bin/test && npm test'
+        run: su tester -c 'LANG=en_US.UTF-8 QTWEBENGINE_DISABLE_SANDBOX=1 dbus-run-session -- desktop/bin/test && node release.mjs && node test-updates.mjs && npm test'
