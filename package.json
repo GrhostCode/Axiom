@@ -1,0 +1,32 @@
+{
+  "name": "axiom",
+  "version": "0.2.0",
+  "description": "Local visual workspace for connected notes, models and plans",
+  "scripts": {
+    "test": "node test.mjs && node test-wires.mjs && node test-plots.mjs && node test-editor.mjs && node test-data.mjs && node test-signals.mjs && node test-blocks.mjs && node test-devices.mjs",
+    "build": "node build.mjs",
+    "release": "npm run build && node release.mjs && node test-updates.mjs",
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "gifenc": "^1.0.3",
+    "html-to-image": "^1.11.13",
+    "jspdf": "^4.2.1",
+    "katex": "^0.19.1",
+    "lucide": "^1.91.0",
+    "marked": "^18.4.1",
+    "mathjs": "^15.3.0",
+    "mathlive": "^0.111.4",
+    "playwright": "^1.66.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

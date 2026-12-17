@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+base="$(cd "$(dirname "$0")/../share/axiom" && pwd)"
+case "${1:-open}" in
+  mcp|check|web) exec node "$base/bootstrap.mjs" "$1" ;;
+  --help) echo 'axiom [open|web|mcp|check --json]'; exit 0 ;;
+  --version) echo 'Axiom 0.2.0'; exit 0 ;;
+esac
+url="http://127.0.0.1:${AXIOM_PORT:-43871}"
+if ! curl -fsS "$url/" 2>/dev/null | grep -q '<title>Axiom</title>'; then
+ node "$base/bootstrap.mjs" &
+ server=$!
+ trap 'kill "$server" 2>/dev/null || true' EXIT
+ for attempt in {1..60}; do
+   if curl -fsS "$url/" 2>/dev/null | grep -q '<title>Axiom</title>'; then break; fi
+   sleep .05
+ done
+fi
+export AXIOM_URL="$url/"
+"$base/axiom-window"
